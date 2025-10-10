@@ -10,8 +10,8 @@ export const glassStyles = {
 
   // Base glass effect - SMALL - thin borders
   container: {
-    backgroundColor: "rgba(187, 187, 188, 0.12)",
-    backdropFilter: "blur(8px) saturate(150%)",
+    backgroundColor: "rgba(187, 187, 188, 0.2)",
+    backdropFilter: "blur(12px) saturate(150%)",
     boxShadow: `
       inset 0 0 0 1px rgba(255, 255, 255, 0.1),
       inset 1.8px 3px 0px -2px rgba(255, 255, 255, 0.9),
@@ -30,8 +30,8 @@ export const glassStyles = {
 
   // MEDIUM glass effect - 1.5x thicker borders
   containerMedium: {
-    backgroundColor: "rgba(187, 187, 188, 0.12)",
-    backdropFilter: "blur(8px) saturate(150%)",
+    backgroundColor: "rgba(187, 187, 188, 0.2)",
+    backdropFilter: "blur(12px) saturate(150%)",
     boxShadow: `
       inset 0 0 0 1px rgba(255, 255, 255, 0.1),
       inset 2.5px 4px 0px -2px rgba(255, 255, 255, 0.9),
@@ -50,8 +50,8 @@ export const glassStyles = {
 
   // LARGE glass effect - 2x thicker borders
   containerLarge: {
-    backgroundColor: "rgba(187, 187, 188, 0.12)",
-    backdropFilter: "blur(8px) saturate(150%)",
+    backgroundColor: "rgba(187, 187, 188, 0.2)",
+    backdropFilter: "blur(12px) saturate(150%)",
     boxShadow: `
       inset 0 0 0 1px rgba(255, 255, 255, 0.1),
       inset 4px 8px 0px 0px rgba(255, 255, 255, 0.9),
@@ -70,7 +70,7 @@ export const glassStyles = {
 
   // Inner pill/selected state styling (for toggle)
   pill: {
-    backgroundColor: "rgba(187, 187, 188, 0.36)",
+    backgroundColor: "rgba(187, 187, 188, 0.2)",
     boxShadow: `
       inset 0 0 0 1px rgba(255, 255, 255, 0.1),
       inset 2px 1px 0px -1px rgba(255, 255, 255, 0.9),

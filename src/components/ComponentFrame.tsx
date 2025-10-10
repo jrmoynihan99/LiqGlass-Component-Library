@@ -52,17 +52,6 @@ export const ComponentFrame: React.FC<ComponentFrameProps> = ({
       <div className="relative z-10 h-full flex flex-col items-center justify-center p-8">
         {children}
       </div>
-
-      {/* Frame label */}
-      <div className="absolute bottom-4 left-4 px-4 py-2 rounded-3xl bg-black/50 backdrop-blur-sm">
-        <span
-          className={`text-sm font-medium ${
-            isDark ? "text-white" : "text-gray-900"
-          }`}
-        >
-          {title}
-        </span>
-      </div>
     </div>
   );
 };

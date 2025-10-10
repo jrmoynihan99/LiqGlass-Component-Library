@@ -1,5 +1,5 @@
 import React from "react";
-import { getGlassContainerLargeStyle } from "@/lib/glassStyles";
+import { getGlassContainerMediumStyle } from "@/lib/glassStyles";
 
 interface GlassCardProps {
   children: React.ReactNode;
@@ -12,7 +12,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   className = "",
   isDark = true,
 }) => {
-  const glassStyle = getGlassContainerLargeStyle();
+  const glassStyle = getGlassContainerMediumStyle();
 
   return (
     <div
