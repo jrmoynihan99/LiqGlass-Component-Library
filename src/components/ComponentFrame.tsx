@@ -5,6 +5,7 @@ import { getGlassContainerMediumStyle } from "@/lib/glassStyles";
 interface ComponentFrameProps {
   children: React.ReactNode;
   title: string;
+  isDark?: boolean;
 }
 
 type BackgroundOption = "none" | "redSand" | "forestWater";
@@ -12,6 +13,7 @@ type BackgroundOption = "none" | "redSand" | "forestWater";
 export const ComponentFrame: React.FC<ComponentFrameProps> = ({
   children,
   title,
+  isDark = true,
 }) => {
   const [backgroundOption, setBackgroundOption] =
     useState<BackgroundOption>("redSand");
@@ -49,6 +51,17 @@ export const ComponentFrame: React.FC<ComponentFrameProps> = ({
       {/* Component showcase area */}
       <div className="relative z-10 h-full flex flex-col items-center justify-center p-8">
         {children}
+      </div>
+
+      {/* Frame label */}
+      <div className="absolute bottom-4 left-4 px-4 py-2 rounded-3xl bg-black/50 backdrop-blur-sm">
+        <span
+          className={`text-sm font-medium ${
+            isDark ? "text-white" : "text-gray-900"
+          }`}
+        >
+          {title}
+        </span>
       </div>
     </div>
   );
