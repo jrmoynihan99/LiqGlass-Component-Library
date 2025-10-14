@@ -112,11 +112,6 @@ export default function Home() {
           />
         </ComponentFrame>
 
-        {/* Frame 7: Avatar */}
-        <ComponentFrame title="Nested Components" isDark={isDark}>
-          <GlassAvatar initials="JM" size={48} status="online" />
-        </ComponentFrame>
-
         {/* Frame 8: Nested Glass */}
         <ComponentFrame title="Nested Components" isDark={isDark}>
           <GlassDropdownButton
@@ -137,6 +132,11 @@ export default function Home() {
               },
             ]}
           />
+        </ComponentFrame>
+
+        {/* Frame 7: Avatar */}
+        <ComponentFrame title="Nested Components" isDark={isDark}>
+          <GlassAvatar initials="JM" size={48} status="online" />
         </ComponentFrame>
       </div>
     </div>

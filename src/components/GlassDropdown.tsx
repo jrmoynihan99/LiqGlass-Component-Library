@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect } from "react";
 import { getGlassContainerStyle } from "@/lib/glassStyles";
-import { ChevronDown } from "lucide-react"; // Swap for any icon or SVG
+import { ChevronDown } from "lucide-react";
 
 interface Option {
   value: string;
@@ -68,43 +68,85 @@ export const GlassDropdown: React.FC<GlassDropdownProps> = ({
 
       {/* Dropdown Popover */}
       {open && (
-        <ul
-          className={`
-            absolute left-0 right-0 mt-2 z-30 rounded-2xl
-            py-2 shadow-lg border border-white/10
-            backdrop-blur-sm
-          `}
-          style={{
-            ...getGlassContainerStyle(),
-            backgroundColor: "rgba(22, 34, 56, 0.92)",
-            maxHeight: 240,
-            overflowY: "auto",
-          }}
-          tabIndex={-1}
-          role="listbox"
-        >
-          {options.map((opt) => (
-            <li
-              key={opt.value}
-              role="option"
-              aria-selected={opt.value === value}
-              className={`
-                w-full px-4 py-2 text-left cursor-pointer rounded-xl
-                hover:bg-white/10 transition-all duration-150
-                ${opt.value === value ? "bg-white/10 font-bold" : ""}
-              `}
-              style={{
-                color: "#fff",
-              }}
-              onClick={() => {
-                setOpen(false);
-                if (opt.value !== value) onChange(opt.value);
-              }}
-            >
-              {opt.label}
-            </li>
-          ))}
-        </ul>
+        <>
+          <style>{`
+            @keyframes dropdownSpill {
+              0% {
+                opacity: 0;
+                transform: scaleY(0) translateY(-10px);
+              }
+              100% {
+                opacity: 1;
+                transform: scaleY(1) translateY(0);
+              }
+            }
+            @keyframes itemSlideIn {
+              0% {
+                opacity: 0;
+                transform: translateX(-10px);
+              }
+              100% {
+                opacity: 1;
+                transform: translateX(0);
+              }
+            }
+            /* Hide scrollbar for Chrome, Safari and Opera */
+            .dropdown-list::-webkit-scrollbar {
+              display: none;
+            }
+            /* Hide scrollbar for IE, Edge and Firefox */
+            .dropdown-list {
+              -ms-overflow-style: none;
+              scrollbar-width: none;
+            }
+          `}</style>
+          <ul
+            className="absolute left-0 right-0 mt-2 z-30 rounded-2xl py-2 dropdown-list"
+            style={{
+              ...getGlassContainerStyle(),
+              maxHeight: 240,
+              overflowY: "auto",
+              transformOrigin: "top center",
+              animation:
+                "dropdownSpill 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards",
+            }}
+            tabIndex={-1}
+            role="listbox"
+          >
+            {options.map((opt, index) => (
+              <li
+                key={opt.value}
+                role="option"
+                aria-selected={opt.value === value}
+                className={`
+                  w-full px-4 py-2 text-left cursor-pointer
+                  transition-all duration-150
+                  ${opt.value === value ? "font-medium" : ""}
+                `}
+                style={{
+                  color:
+                    opt.value === value ? "#fff" : "rgba(255, 255, 255, 0.8)",
+                  opacity: 0,
+                  animation: `itemSlideIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) forwards`,
+                  animationDelay: `${0.05 + index * 0.03}s`,
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor =
+                    "rgba(255, 255, 255, 0.08)";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "transparent";
+                }}
+                onClick={() => {
+                  setOpen(false);
+                  if (opt.value !== value) onChange(opt.value);
+                }}
+              >
+                {opt.label}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );

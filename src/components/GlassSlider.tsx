@@ -22,6 +22,8 @@ export const GlassSlider: React.FC<GlassSliderProps> = ({
   className = "",
   disabled = false,
 }) => {
+  const [isDragging, setIsDragging] = React.useState(false);
+
   // Calculate filled percentage (0 to 1)
   const percent = Math.max(0, Math.min(1, (value - min) / (max - min)));
 
@@ -55,7 +57,9 @@ export const GlassSlider: React.FC<GlassSliderProps> = ({
             width: `${percent * 100}%`,
             background: fillColor,
             borderRadius: 99,
-            transition: "width 200ms cubic-bezier(.6,0,.2,1)",
+            transition: isDragging
+              ? "none"
+              : "width 200ms cubic-bezier(.6,0,.2,1)",
             zIndex: 1,
           }}
         />
@@ -71,13 +75,35 @@ export const GlassSlider: React.FC<GlassSliderProps> = ({
           zIndex: 2,
           width: THUMB_WIDTH,
           height: THUMB_HEIGHT,
-          cursor: disabled ? "not-allowed" : "grab",
-          ...getGlassPillStyle(),
+          cursor: disabled ? "not-allowed" : isDragging ? "grabbing" : "grab",
+          // When not grabbed, use containerMedium styling with blur
+          // When grabbed, use the simpler pill style
+          ...(isDragging
+            ? getGlassPillStyle()
+            : {
+                backgroundColor: "rgba(187, 187, 188, 0.2)",
+                backdropFilter: "blur(12px) saturate(150%)",
+                boxShadow: `
+              inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+              inset 2.5px 4px 0px -2px rgba(255, 255, 255, 0.9),
+              inset -2.5px -2.5px 0px -2px rgba(255, 255, 255, 0.8),
+              inset -3px -10px 2px -8px rgba(255, 255, 255, 0.6),
+              inset -0.4px -1.5px 4px 0px rgba(0, 0, 0, 0.12),
+              inset -2px 3px 0px -2px rgba(0, 0, 0, 0.2),
+              inset 0px 4px 4px -2px rgba(0, 0, 0, 0.2),
+              inset 2.5px -8px 2px -6px rgba(0, 0, 0, 0.1),
+              0px 1.5px 8px 0px rgba(0, 0, 0, 0.1),
+              0px 9px 24px 0px rgba(0, 0, 0, 0.08)
+            `,
+                borderRadius: "99em",
+              }),
           border: `2px solid ${fillColor}`,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          transition: "left 200ms cubic-bezier(.6,0,.2,1)",
+          // Always transition position smoothly, add style transitions when changing states
+          transition:
+            "left 200ms cubic-bezier(.6,0,.2,1), box-shadow 200ms ease, backdrop-filter 200ms ease, background-color 200ms ease",
         }}
         tabIndex={0}
         role="slider"
@@ -92,7 +118,6 @@ export const GlassSlider: React.FC<GlassSliderProps> = ({
           if (e.key === "ArrowRight" || e.key === "ArrowUp")
             onChange(Math.min(max, value + step));
         }}
-        // Add basic grab visual (could animate on active)
       >
         <span className="sr-only">{value}</span>
       </div>
@@ -107,6 +132,10 @@ export const GlassSlider: React.FC<GlassSliderProps> = ({
         disabled={disabled}
         className="absolute left-0 right-0 w-full h-full opacity-0 cursor-pointer z-10"
         onChange={(e) => onChange(Number(e.target.value))}
+        onMouseDown={() => setIsDragging(true)}
+        onMouseUp={() => setIsDragging(false)}
+        onTouchStart={() => setIsDragging(true)}
+        onTouchEnd={() => setIsDragging(false)}
         style={{
           // Disable outline for webkit, as we manage focus on the thumb
           appearance: "none",
