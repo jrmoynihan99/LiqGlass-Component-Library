@@ -53,15 +53,16 @@ export default function Home() {
                 isDark ? "text-white" : "text-gray-900"
               }`}
             >
-              Beautiful Design
+              Glasmorphic Card
             </h3>
             <p
               className={`text-sm leading-relaxed ${
                 isDark ? "text-white/80" : "text-gray-700"
               }`}
             >
-              This card demonstrates the liquid glass effect with backdrop blur
-              and subtle transparency, creating depth and visual interest.
+              This card demonstrates the glass effect with backdrop blur and
+              subtle transparency, perfect for overlaying content on media
+              backgrounds.
             </p>
             <div
               className={`mt-4 pt-4 ${
