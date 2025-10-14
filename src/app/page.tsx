@@ -2,11 +2,26 @@
 import React, { useState } from "react";
 import { Header } from "@/components/Header";
 import { ComponentFrame } from "@/components/ComponentFrame";
-import { GlassButton } from "@/components/GlassButton";
+import GlassButton from "@/components/GlassButton";
 import { GlassCard } from "@/components/GlassCard";
-
+import GlassSlider from "@/components/GlassSlider";
+import GlassInput from "@/components/GlassInput";
+import GlassToggle from "@/components/GlassToggle";
+import GlassDropdown from "@/components/GlassDropdown";
+import GlassAvatar from "@/components/GlassAvatar";
+import GlassDropdownButton from "@/components/GlassDropdownButton";
+import { Search, User, Settings, LogOut } from "lucide-react"; // or use your own icon
 export default function Home() {
   const [isDark, setIsDark] = useState(true);
+  const [sliderValue, setSliderValue] = useState(40);
+  const [text, setText] = React.useState("");
+  const [on, setOn] = useState(false);
+  const options = [
+    { value: "apple", label: "Apple" },
+    { value: "banana", label: "Banana" },
+    { value: "orange", label: "Orange" },
+  ];
+  const [value, setValue] = useState("");
 
   return (
     <div
@@ -25,7 +40,7 @@ export default function Home() {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Frame 1: Glass Button */}
         <ComponentFrame title="Glass Button" isDark={isDark}>
-          <GlassButton onClick={() => alert("Button clicked!")} isDark={isDark}>
+          <GlassButton onClick={() => alert("Button clicked!")} size="sm">
             Click Me
           </GlassButton>
         </ComponentFrame>
@@ -55,67 +70,73 @@ export default function Home() {
                   : "border-t border-gray-900/20"
               }`}
             >
-              <GlassButton isDark={isDark}>Learn More</GlassButton>
+              <GlassButton size="sm">Learn More</GlassButton>
             </div>
           </GlassCard>
         </ComponentFrame>
 
         {/* Frame 3: Multiple Buttons */}
         <ComponentFrame title="Button Group" isDark={isDark}>
-          <div className="flex gap-4">
-            <GlassButton isDark={isDark}>Primary</GlassButton>
-            <GlassButton isDark={isDark}>Secondary</GlassButton>
-          </div>
+          <GlassSlider
+            value={sliderValue}
+            min={0}
+            max={100}
+            step={1}
+            onChange={setSliderValue}
+            fillColor="#0ea5e9" // Tailwind blue-500
+          />
         </ComponentFrame>
 
-        {/* Frame 4: Nested Glass */}
+        {/* Frame 4: Input */}
         <ComponentFrame title="Nested Components" isDark={isDark}>
-          <GlassCard isDark={isDark}>
-            <h3
-              className={`text-lg font-semibold mb-4 ${
-                isDark ? "text-white" : "text-gray-900"
-              }`}
-            >
-              Glass Container
-            </h3>
-            <GlassButton isDark={isDark}>Nested Button</GlassButton>
-          </GlassCard>
+          <GlassInput
+            placeholder="Search"
+            leftIcon={<Search size={20} />}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+          />
         </ComponentFrame>
+
+        {/* Frame 5: Toggle */}
         <ComponentFrame title="Nested Components" isDark={isDark}>
-          <GlassCard isDark={isDark}>
-            <h3
-              className={`text-lg font-semibold mb-4 ${
-                isDark ? "text-white" : "text-gray-900"
-              }`}
-            >
-              Glass Container
-            </h3>
-            <GlassButton isDark={isDark}>Nested Button</GlassButton>
-          </GlassCard>
+          <GlassToggle checked={on} onChange={setOn} />
         </ComponentFrame>
+
+        {/* Frame 6: Dropdown */}
         <ComponentFrame title="Nested Components" isDark={isDark}>
-          <GlassCard isDark={isDark}>
-            <h3
-              className={`text-lg font-semibold mb-4 ${
-                isDark ? "text-white" : "text-gray-900"
-              }`}
-            >
-              Glass Container
-            </h3>
-            <GlassButton isDark={isDark}>Nested Button</GlassButton>
-          </GlassCard>
+          <GlassDropdown
+            value={value}
+            onChange={setValue}
+            options={options}
+            placeholder="Choose a fruit"
+          />
         </ComponentFrame>
+
+        {/* Frame 7: Avatar */}
         <ComponentFrame title="Nested Components" isDark={isDark}>
-          <GlassCard isDark={isDark}>
-            <h3
-              className={`text-lg font-semibold mb-4 ${
-                isDark ? "text-white" : "text-gray-900"
-              }`}
-            >
-              Glass Container
-            </h3>
-            <GlassButton isDark={isDark}>Nested Button</GlassButton>
-          </GlassCard>
+          <GlassAvatar initials="JM" size={48} status="online" />
+        </ComponentFrame>
+
+        {/* Frame 8: Nested Glass */}
+        <ComponentFrame title="Nested Components" isDark={isDark}>
+          <GlassDropdownButton
+            buttonLabel="Account"
+            buttonIcon={<User />}
+            options={[
+              {
+                label: "Settings",
+                value: "settings",
+                icon: <Settings size={16} />,
+                onClick: () => alert("Go to settings!"),
+              },
+              {
+                label: "Log out",
+                value: "logout",
+                icon: <LogOut size={16} />,
+                onClick: () => alert("Logged out!"),
+              },
+            ]}
+          />
         </ComponentFrame>
       </div>
     </div>
