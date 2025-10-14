@@ -1,5 +1,4 @@
 import React from "react";
-import { LiquidGlassEffect } from "./deprecated/LiquidGlassEffect";
 import { getGlassContainerMediumStyle } from "@/lib/glassStyles";
 
 interface GlassCardProps {
@@ -15,9 +14,8 @@ export const GlassCard: React.FC<GlassCardProps> = ({
 }) => {
   const glassStyle = getGlassContainerMediumStyle();
   return (
-    <LiquidGlassEffect>
-      <div
-        className={`
+    <div
+      className={`
           p-6
           bg-white/10
           backdrop-blur-sm
@@ -25,10 +23,9 @@ export const GlassCard: React.FC<GlassCardProps> = ({
           ${isDark ? "text-white" : "text-gray-900"}
           ${className}
         `}
-        style={glassStyle}
-      >
-        {children}
-      </div>
-    </LiquidGlassEffect>
+      style={glassStyle}
+    >
+      {children}
+    </div>
   );
 };
